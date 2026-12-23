@@ -1,0 +1,87 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-modelwatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-modelwatch}
+      POSTGRES_DB: ${POSTGRES_DB:-modelwatch}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-modelwatch}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-modelwatch}:${POSTGRES_PASSWORD:-modelwatch}@postgres:5432/${POSTGRES_DB:-modelwatch}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_EAGER: "false"
+      API_KEYS: ${API_KEYS:-mw-dev-key-local,mw-demo-key}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000,http://127.0.0.1:3000
+      STORAGE_DIR: /app/storage
+      MLFLOW_TRACKING_URI: file:/app/storage/mlruns
+    ports:
+      - "8000:8000"
+    volumes:
+      - mw_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-modelwatch}:${POSTGRES_PASSWORD:-modelwatch}@postgres:5432/${POSTGRES_DB:-modelwatch}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_EAGER: "false"
+      STORAGE_DIR: /app/storage
+      MLFLOW_TRACKING_URI: file:/app/storage/mlruns
+    volumes:
+      - mw_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app:celery_app worker --loglevel=info --concurrency=2
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api/v1
+        VITE_API_KEY: ${VITE_API_KEY:-mw-dev-key-local}
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  mw_storage:
