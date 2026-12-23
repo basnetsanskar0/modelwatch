@@ -31,9 +31,9 @@ export function DriftExplorerPage() {
 
   const heatColor = (psi: number | null, status: string) => {
     if (status === "insufficient_data" || psi === null) return "bg-elevated border-border text-muted";
-    if (status === "critical" || psi >= 0.25) return "bg-rose-500/20 border-rose-500/40 text-rose-300";
-    if (status === "warning" || psi >= 0.10) return "bg-amber-500/20 border-amber-500/40 text-amber-300";
-    return "bg-emerald-500/12 border-emerald-500/30 text-emerald-300";
+    if (status === "critical" || psi >= 0.25) return "bg-rose-500/15 border-rose-500/35 text-rose-400";
+    if (status === "warning" || psi >= 0.10) return "bg-amber-500/15 border-amber-500/35 text-amber-400";
+    return "bg-emerald-500/12 border-emerald-500/30 text-emerald-400";
   };
 
   return (

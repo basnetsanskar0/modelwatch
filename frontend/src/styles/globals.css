@@ -102,18 +102,24 @@ kbd {
   background: rgb(var(--mw-surface));
 }
 
-/* Keep status text readable on warm paper */
+/* Crisp elevation and high-contrast semantic colors in Light Mode */
+html:not(.dark) .bg-surface {
+  box-shadow: 0 1px 2px rgba(30, 27, 24, 0.04);
+}
+html:not(.dark) .text-emerald-200,
 html:not(.dark) .text-emerald-300,
-html:not(.dark) .text-emerald-400 { color: #0f7f52; }
+html:not(.dark) .text-emerald-400 { color: #0e7a4d; }
 html:not(.dark) .text-amber-200,
 html:not(.dark) .text-amber-300,
-html:not(.dark) .text-amber-400 { color: #94570a; }
+html:not(.dark) .text-amber-400 { color: #8c5209; }
+html:not(.dark) .text-rose-200,
 html:not(.dark) .text-rose-300,
-html:not(.dark) .text-rose-400 { color: #c0392b; }
+html:not(.dark) .text-rose-400 { color: #b93224; }
 html:not(.dark) .text-indigo-200,
 html:not(.dark) .text-indigo-300,
-html:not(.dark) .text-indigo-400 { color: #5a43d6; }
-html:not(.dark) .text-sky-400 { color: #1f78b4; }
+html:not(.dark) .text-indigo-400 { color: #543dd1; }
+html:not(.dark) .text-sky-300,
+html:not(.dark) .text-sky-400 { color: #1a6da3; }
 
 ::-webkit-scrollbar {
   width: 8px;
