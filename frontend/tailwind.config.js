@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter"', "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        sans: ['"Geist"', '"Inter"', "-apple-system", "BlinkMacSystemFont", '"SF Pro Display"', "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
-        display: ['"Instrument Serif"', "Georgia", "serif"],
+        display: ['"Geist"', '"Inter"', "-apple-system", "BlinkMacSystemFont", '"SF Pro Display"', "sans-serif"],
       },
       colors: {
         canvas: "rgb(var(--mw-canvas) / <alpha-value>)",

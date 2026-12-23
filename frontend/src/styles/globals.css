@@ -37,7 +37,7 @@
 }
 
 body {
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "cv11", "ss01", "ss03";
 }
 
@@ -69,18 +69,18 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
-/* Editorial page titles */
+/* Clean geometric sans headings (Geist / Inter / SF Pro Display) */
 .mw-page h1 {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: 2.1rem;
-  line-height: 1.05;
-  letter-spacing: -0.012em;
+  font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 .mw-page h1 + p {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  margin-top: 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-top: 0.35rem;
   max-width: 42rem;
 }
 
