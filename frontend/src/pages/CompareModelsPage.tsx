@@ -50,18 +50,15 @@ export function CompareModelsPage() {
     return row;
   });
 
-  const barColors = ["#6366F1", "#10B981", "#F59E0B", "#38BDF8"];
+  const barColors = ["#9B8AFB", "#5EE0A8", "#F2B84B", "#7CC7F2"];
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight flex items-center gap-2">
-            <GitCompareArrows className="h-5 w-5 text-accent" />
-            Model Version Comparison
-          </h1>
-          <p className="text-xs text-muted mt-0.5">
-            Side-by-side comparison of MLflow-tracked versions or compatible models across training, production performance, drift, and latency.
+          <h1>Version comparison</h1>
+          <p className="text-muted">
+            Compare MLflow-tracked versions or compatible models side by side across accuracy, drift exposure, and latency.
           </p>
         </div>
 
@@ -197,15 +194,16 @@ export function CompareModelsPage() {
               <div className="p-4 h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={psiChartData} margin={{ top: 8, right: 12, left: -12, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                    <XAxis dataKey="feature" tick={{ fontSize: 11, fill: "#8A94A8" }} />
-                    <YAxis tick={{ fontSize: 11, fill: "#8A94A8" }} />
+                    <CartesianGrid strokeDasharray="2 4" stroke="rgba(152,145,134,0.16)" vertical={false} />
+                    <XAxis dataKey="feature" tick={{ fontSize: 11, fill: "#989186" }} />
+                    <YAxis tick={{ fontSize: 11, fill: "#989186" }} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#101218",
-                        border: "1px solid #2A3040",
+                        backgroundColor: "rgb(var(--mw-surface))",
+                        border: "1px solid rgb(var(--mw-border-strong))",
                         borderRadius: "8px",
-                        fontSize: "11px",
+                        fontSize: "11.5px",
+                        color: "rgb(var(--mw-fg))",
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: "11px" }} />

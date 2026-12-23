@@ -97,12 +97,9 @@ with ModelWatchClient(base_url="${API_BASE_URL}", api_key="mw-dev-key-local") as
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight flex items-center gap-2">
-          <Code2 className="h-5 w-5 text-accent" />
-          Integration, SDK & Security
-        </h1>
-        <p className="text-xs text-muted mt-0.5">
-          Documented ingestion contracts, Python SDK quickstart, and operational deployment boundaries.
+        <h1>API &amp; Python SDK</h1>
+        <p className="text-muted">
+          Send prediction events and delayed ground-truth outcomes from Python or any HTTP client.
         </p>
       </div>
 

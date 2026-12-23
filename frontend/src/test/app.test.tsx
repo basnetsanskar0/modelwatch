@@ -69,10 +69,10 @@ describe("ModelWatch Frontend UI", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Model Health Command Center")).toBeInTheDocument();
+      expect(screen.getByText(/1 model shows early drift/i)).toBeInTheDocument();
     });
     expect(screen.getByText("Customer Churn Classifier")).toBeInTheDocument();
-    expect(screen.getByText("Live Demo Traffic Simulator")).toBeInTheDocument();
+    expect(screen.getByText("Simulate production traffic")).toBeInTheDocument();
     expect(screen.getByText("Run Scenario")).toBeInTheDocument();
   });
 });

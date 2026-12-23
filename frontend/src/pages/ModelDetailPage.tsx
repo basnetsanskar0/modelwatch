@@ -7,11 +7,11 @@ import {
   CheckCircle2,
   Download,
   Info,
+  Layers,
   Loader2,
   Play,
   RefreshCw,
   ShieldAlert,
-  Sparkles,
   Upload,
 } from "lucide-react";
 import {
@@ -394,22 +394,23 @@ export function ModelDetailPage() {
                       p95_ms: h.serving_p95_ms ?? 0,
                     }))}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                    <XAxis dataKey="time" tick={{ fontSize: 10, fill: "#8A94A8" }} />
-                    <YAxis tick={{ fontSize: 10, fill: "#8A94A8" }} />
+                    <CartesianGrid strokeDasharray="2 4" stroke="rgba(152,145,134,0.16)" vertical={false} />
+                    <XAxis dataKey="time" tick={{ fontSize: 10, fill: "#989186" }} />
+                    <YAxis tick={{ fontSize: 10, fill: "#989186" }} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#101218",
-                        border: "1px solid #2A3040",
+                        backgroundColor: "rgb(var(--mw-surface))",
+                        border: "1px solid rgb(var(--mw-border-strong))",
                         borderRadius: "8px",
-                        fontSize: "11px",
+                        fontSize: "11.5px",
+                        color: "rgb(var(--mw-fg))",
                       }}
                     />
                     <Line
                       type="monotone"
                       dataKey="max_psi"
                       name="Max Feature PSI"
-                      stroke="#F59E0B"
+                      stroke="#F2B84B"
                       strokeWidth={2}
                       dot={{ r: 3 }}
                     />
@@ -477,18 +478,19 @@ export function ModelDetailPage() {
                           })
                         )}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                        <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "#8A94A8" }} />
-                        <YAxis tick={{ fontSize: 10, fill: "#8A94A8" }} />
+                        <CartesianGrid strokeDasharray="2 4" stroke="rgba(152,145,134,0.16)" vertical={false} />
+                        <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "#989186" }} />
+                        <YAxis tick={{ fontSize: 10, fill: "#989186" }} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#101218",
-                            border: "1px solid #2A3040",
+                            backgroundColor: "rgb(var(--mw-surface))",
+                            border: "1px solid rgb(var(--mw-border-strong))",
                             borderRadius: "8px",
-                            fontSize: "11px",
+                            fontSize: "11.5px",
+                            color: "rgb(var(--mw-fg))",
                           }}
                         />
-                        <Bar dataKey="count" name="Residuals" fill="#6366F1" radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="count" name="Residuals" fill="#9B8AFB" radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -576,22 +578,23 @@ export function ModelDetailPage() {
                     <div className="p-4 h-60">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={perf.metrics.calibration_bins}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                          <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "#8A94A8" }} />
-                          <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#8A94A8" }} />
+                          <CartesianGrid strokeDasharray="2 4" stroke="rgba(152,145,134,0.16)" />
+                          <XAxis dataKey="bin" tick={{ fontSize: 10, fill: "#989186" }} />
+                          <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#989186" }} />
                           <Tooltip
                             contentStyle={{
-                              backgroundColor: "#101218",
-                              border: "1px solid #2A3040",
+                              backgroundColor: "rgb(var(--mw-surface))",
+                              border: "1px solid rgb(var(--mw-border-strong))",
                               borderRadius: "8px",
-                              fontSize: "11px",
+                              fontSize: "11.5px",
+                              color: "rgb(var(--mw-fg))",
                             }}
                           />
                           <Line
                             type="monotone"
                             dataKey="mean_predicted_prob"
                             name="Expected (Ideal)"
-                            stroke="#64748B"
+                            stroke="#989186"
                             strokeDasharray="4 4"
                             dot={false}
                           />
@@ -599,7 +602,7 @@ export function ModelDetailPage() {
                             type="monotone"
                             dataKey="observed_positive_rate"
                             name="Observed Positive Rate"
-                            stroke="#10B981"
+                            stroke="#5EE0A8"
                             strokeWidth={2}
                             dot={{ r: 3 }}
                           />
@@ -815,7 +818,7 @@ export function ModelDetailPage() {
             <PanelHeader
               title={
                 <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-accent" />
+                  <Layers className="h-4 w-4 text-accent" />
                   Global Feature Importance ({explainData?.mode === "shap" ? `Real ${explainData.explainer_type}` : "Statistical Diagnostics Fallback"})
                 </span>
               }
@@ -837,20 +840,21 @@ export function ModelDetailPage() {
                         data={explainData.global_importance}
                         margin={{ top: 4, right: 16, left: 20, bottom: 4 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" horizontal={false} />
-                        <XAxis type="number" tick={{ fontSize: 10, fill: "#8A94A8" }} />
+                        <CartesianGrid strokeDasharray="2 4" stroke="rgba(152,145,134,0.16)" horizontal={false} />
+                        <XAxis type="number" tick={{ fontSize: 10, fill: "#989186" }} />
                         <YAxis
                           type="category"
                           dataKey="feature"
                           width={130}
-                          tick={{ fontSize: 11, fill: "#E2E8F0" }}
+                          tick={{ fontSize: 11, fill: "rgb(var(--mw-fg))" }}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#101218",
-                            border: "1px solid #2A3040",
+                            backgroundColor: "rgb(var(--mw-surface))",
+                            border: "1px solid rgb(var(--mw-border-strong))",
                             borderRadius: "8px",
-                            fontSize: "11px",
+                            fontSize: "11.5px",
+                            color: "rgb(var(--mw-fg))",
                           }}
                         />
                         <Bar
@@ -858,7 +862,7 @@ export function ModelDetailPage() {
                             explainData.mode === "shap" ? "mean_abs_shap" : "statistical_association"
                           }
                           name={explainData.mode === "shap" ? "Mean |SHAP|" : "Spearman / η Assoc."}
-                          fill="#6366F1"
+                          fill="#9B8AFB"
                           radius={[0, 4, 4, 0]}
                         />
                       </BarChart>
@@ -950,22 +954,23 @@ export function ModelDetailPage() {
               <div className="p-4 h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={op.timeline}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                    <XAxis dataKey="bucket" tick={{ fontSize: 10, fill: "#8A94A8" }} />
-                    <YAxis tick={{ fontSize: 10, fill: "#8A94A8" }} unit="ms" />
+                    <CartesianGrid strokeDasharray="2 4" stroke="rgba(152,145,134,0.16)" vertical={false} />
+                    <XAxis dataKey="bucket" tick={{ fontSize: 10, fill: "#989186" }} />
+                    <YAxis tick={{ fontSize: 10, fill: "#989186" }} unit="ms" />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#101218",
-                        border: "1px solid #2A3040",
+                        backgroundColor: "rgb(var(--mw-surface))",
+                        border: "1px solid rgb(var(--mw-border-strong))",
                         borderRadius: "8px",
-                        fontSize: "11px",
+                        fontSize: "11.5px",
+                        color: "rgb(var(--mw-fg))",
                       }}
                     />
                     <Line
                       type="monotone"
                       dataKey="avg_latency_ms"
                       name="Avg Serving (ms)"
-                      stroke="#6366F1"
+                      stroke="#9B8AFB"
                       strokeWidth={2}
                       dot={false}
                     />
@@ -973,7 +978,7 @@ export function ModelDetailPage() {
                       type="monotone"
                       dataKey="p95_latency_ms"
                       name="P95 Serving (ms)"
-                      stroke="#F59E0B"
+                      stroke="#F2B84B"
                       strokeWidth={2}
                       dot={{ r: 2 }}
                     />

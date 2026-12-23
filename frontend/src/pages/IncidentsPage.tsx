@@ -45,9 +45,9 @@ export function IncidentsPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Incidents & Alerts</h1>
-          <p className="text-xs text-muted mt-0.5">
-            Deduplicated monitoring incidents with supporting statistical evidence, cooldown tracking, and investigation checklists.
+          <h1>Incidents</h1>
+          <p className="text-muted">
+            Active issues grouped by condition, with the statistical evidence and next steps attached to each alert.
           </p>
         </div>
         <div className="flex items-center gap-2">

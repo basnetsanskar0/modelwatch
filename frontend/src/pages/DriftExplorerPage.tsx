@@ -40,9 +40,9 @@ export function DriftExplorerPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Drift Explorer</h1>
-          <p className="text-xs text-muted mt-0.5">
-            Feature-level statistical drift heatmap with FDR-adjusted p-values, PSI, Jensen–Shannon, and Wasserstein diagnostics.
+          <h1>Drift explorer</h1>
+          <p className="text-muted">
+            See which input features moved away from their reference baseline, with FDR-adjusted p-values and effect sizes.
           </p>
         </div>
         <select

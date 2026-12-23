@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Search, Sparkles, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Layers, Search, X } from "lucide-react";
 import { api } from "@/services/api";
 import type { PredictionEventItem } from "@/types/api";
 import { Button, Panel, StatusBadge } from "@/components/ui/primitives";
@@ -60,9 +60,9 @@ export function PredictionExplorerPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Prediction Explorer</h1>
-        <p className="text-xs text-muted mt-0.5">
-          Inspect individual production prediction payloads, delayed ground-truth outcomes, schema errors, serving latency, and local SHAP attributions.
+        <h1>Predictions</h1>
+        <p className="text-muted">
+          Inspect logged inference payloads, attach delayed ground truth, and check per-prediction feature attributions.
         </p>
       </div>
 
@@ -315,7 +315,7 @@ export function PredictionExplorerPage() {
             {/* Individual Local SHAP Explanation */}
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-muted mb-2 flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-accent" />
+                <Layers className="h-3.5 w-3.5 text-accent" />
                 Local Feature Attribution ({localExplain?.mode || "loading"})
               </h4>
               {explainLoading ? (

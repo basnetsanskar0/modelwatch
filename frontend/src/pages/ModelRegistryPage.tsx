@@ -173,9 +173,9 @@ export function ModelRegistryPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Model Registry</h1>
-          <p className="text-xs text-muted mt-0.5">
-            Register production models for event-based or artifact-backed observability.
+          <h1>Models</h1>
+          <p className="text-muted">
+            Every model currently reporting predictions or baselines into this workspace.
           </p>
         </div>
         <Button variant="primary" onClick={() => setShowModal(true)}>

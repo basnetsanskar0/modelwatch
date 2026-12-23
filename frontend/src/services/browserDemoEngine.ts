@@ -360,12 +360,12 @@ const SPECS: Record<string, DemoSpec> = {
         const empRisk = employment_status === "full_time" ? -0.55 : employment_status === "self_employed" ? 0.15 : 0.55;
         const homeRisk = home_ownership === "own" ? -0.45 : home_ownership === "mortgage" ? -0.1 : 0.35;
         const modelLogit =
-          -0.45 -
-          0.000024 * (annual_income - 72000) +
-          6.2 * (debt_to_income - 0.32) +
-          4.5 * (credit_utilization - 0.38) -
-          0.11 * (credit_history_years - 9) +
-          0.00006 * (loan_amount - 18000) +
+          -0.25 -
+          0.000028 * (annual_income - 72000) +
+          7.4 * (debt_to_income - 0.32) +
+          5.2 * (credit_utilization - 0.38) -
+          0.12 * (credit_history_years - 9) +
+          0.00007 * (loan_amount - 18000) +
           empRisk +
           homeRisk;
         const prob = sigmoid(modelLogit);
@@ -376,7 +376,7 @@ const SPECS: Record<string, DemoSpec> = {
         const trueLogit =
           scenario === "performance_degradation"
             ? -0.2 - 3.2 * (debt_to_income - 0.35) + rng.normal(0, 1.1)
-            : modelLogit + rng.normal(0, 0.42);
+            : modelLogit + rng.normal(0, 0.2);
         const actual = rng.next() < sigmoid(trueLogit) ? 1 : 0;
 
         const feats: Record<string, any> = {
