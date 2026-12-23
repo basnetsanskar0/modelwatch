@@ -12,6 +12,8 @@ venv/
 # Storage & databases
 backend/storage/*.db
 backend/storage/*.db-journal
+backend/storage/*.db-shm
+backend/storage/*.db-wal
 backend/storage/baselines/*
 !backend/storage/baselines/.gitkeep
 backend/storage/artifacts/*
@@ -24,6 +26,7 @@ mlruns/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 *.log
 
 # Environment
