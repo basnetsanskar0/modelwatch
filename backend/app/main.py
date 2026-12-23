@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import alerts, ingestion, models, monitoring, simulator
 from app.core.config import get_settings
@@ -82,3 +85,18 @@ app.include_router(ingestion.router, prefix=API_PREFIX)
 app.include_router(monitoring.router, prefix=API_PREFIX)
 app.include_router(alerts.router, prefix=API_PREFIX)
 app.include_router(simulator.router, prefix=API_PREFIX)
+
+# Optional single-container SPA static serving (used by Dockerfile.render)
+_FRONTEND_DIST = os.environ.get("FRONTEND_DIST_DIR")
+if _FRONTEND_DIST and Path(_FRONTEND_DIST).is_dir():
+    _dist_path = Path(_FRONTEND_DIST)
+    _assets_dir = _dist_path / "assets"
+    if _assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str):
+        candidate = _dist_path / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(str(candidate))
+        return FileResponse(str(_dist_path / "index.html"))

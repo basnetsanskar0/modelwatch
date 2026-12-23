@@ -2,6 +2,12 @@
 
 **Models Change. Stay Ahead.**
 
+[![Live Interactive Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-6366F1?style=for-the-badge&logo=github)](https://basnetsanskar0.github.io/modelwatch/)
+[![Deploy to Render](https://img.shields.io/badge/Deploy_Full_Stack-Render_Free_Tier-10B981?style=for-the-badge&logo=render)](https://render.com/deploy?repo=https://github.com/basnetsanskar0/modelwatch)
+[![CI](https://github.com/basnetsanskar0/modelwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/basnetsanskar0/modelwatch/actions/workflows/ci.yml)
+
+> **Launch Live Now:** Open the interactive dashboard directly on **[GitHub Pages](https://basnetsanskar0.github.io/modelwatch/)** (runs a real in-browser statistical drift, performance, alerting, and scenario engine with zero setup), or deploy the full Python + FastAPI + scikit-learn + SHAP + MLflow container via **Render Blueprint** (`render.yaml`) or **GitHub Codespaces**.
+
 ModelWatch is a full-stack, open-source machine learning observability platform for monitoring deployed models, detecting statistical data and prediction drift, tracking verified ground-truth performance, diagnosing production data quality, explaining model behavior with SHAP, comparing MLflow-tracked versions, and managing deduplicated incidents.
 
 Built for local, zero-paid-API execution as well as containerized PostgreSQL + Redis + Celery deployment.

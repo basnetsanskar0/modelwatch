@@ -1,0 +1,15 @@
+{
+  "name": "ModelWatch Full-Stack Dev",
+  "image": "mcr.microsoft.com/devcontainers/python:3.10",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [8000, 5173],
+  "portsAttributes": {
+    "5173": { "label": "ModelWatch Dashboard", "onAutoForward": "openBrowser" },
+    "8000": { "label": "ModelWatch FastAPI", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "cd backend && pip install -r requirements.txt && alembic upgrade head && cd ../frontend && npm install"
+}

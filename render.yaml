@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: modelwatch
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_KEYS
+        value: mw-dev-key-local,mw-demo-key
+      - key: CELERY_EAGER
+        value: "true"
+      - key: STORAGE_DIR
+        value: /tmp/modelwatch-storage
+      - key: DATABASE_URL
+        value: sqlite:////tmp/modelwatch-storage/modelwatch.db
+      - key: MLFLOW_TRACKING_URI
+        value: file:/tmp/modelwatch-storage/mlruns

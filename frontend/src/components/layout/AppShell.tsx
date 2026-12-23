@@ -12,7 +12,7 @@ import {
   Waves,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { api } from "@/services/api";
+import { api, IS_BROWSER_SANDBOX } from "@/services/api";
 import { useTheme } from "@/hooks/useTheme";
 import { cn } from "@/lib/utils";
 
@@ -135,7 +135,7 @@ export function AppShell() {
           <div className="flex items-center gap-2.5">
             <div className="hidden lg:flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>Demo Mode Active</span>
+              <span>{IS_BROWSER_SANDBOX ? "GitHub Pages Sandbox" : "Demo Mode Active"}</span>
               <span className="text-border-strong">|</span>
               <span className="font-mono text-foreground">
                 {overview?.kpis?.registered_models ?? 0} models

@@ -70,7 +70,7 @@ export default function App() {
           onComplete={handleSplashComplete}
         />
       )}
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AppRoutes />
       </BrowserRouter>
     </QueryClientProvider>
