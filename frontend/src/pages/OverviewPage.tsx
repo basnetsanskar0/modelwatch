@@ -154,11 +154,10 @@ export function OverviewPage() {
 
             <Panel className="overflow-hidden">
               <div className="hidden sm:grid sm:grid-cols-12 gap-3 border-b border-border/70 px-4 py-2 text-[11px] text-muted">
-                <span className="col-span-5">Model</span>
+                <span className="col-span-6">Model</span>
                 <span className="col-span-2 text-right">Peak PSI</span>
                 <span className="col-span-2 text-right">Verified</span>
                 <span className="col-span-2 text-right">Drift trend</span>
-                <span className="col-span-1 text-right" />
               </div>
 
               <div className="divide-y divide-border/70">
@@ -184,9 +183,9 @@ export function OverviewPage() {
                       to={`/models/${m.slug}`}
                       className="group grid grid-cols-1 sm:grid-cols-12 items-center gap-3 px-4 py-3.5 hover:bg-elevated/45 transition-colors"
                     >
-                      <div className="sm:col-span-5 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[13.5px] font-medium text-foreground group-hover:text-accent transition-colors truncate">
+                      <div className="sm:col-span-6 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[13.5px] font-medium text-foreground group-hover:text-accent">
                             {m.name}
                           </span>
                           <StatusBadge status={m.health} size="xs" />
@@ -221,9 +220,9 @@ export function OverviewPage() {
                         )}
                       </div>
 
-                      <div className="sm:col-span-2 flex sm:justify-end">
+                      <div className="sm:col-span-2 flex items-center sm:justify-end gap-2">
                         {m.sparkline && m.sparkline.length > 1 ? (
-                          <div className="h-7 w-20">
+                          <div className="h-7 w-16">
                             <ResponsiveContainer width="100%" height="100%">
                               <LineChart data={m.sparkline}>
                                 <Line
@@ -239,10 +238,7 @@ export function OverviewPage() {
                         ) : (
                           <span className="text-[11px] text-muted">—</span>
                         )}
-                      </div>
-
-                      <div className="hidden sm:flex sm:col-span-1 justify-end text-muted/50 group-hover:text-foreground transition-colors">
-                        <ChevronRight className="h-4 w-4" />
+                        <ChevronRight className="hidden sm:block h-4 w-4 text-muted/40 group-hover:text-foreground shrink-0" />
                       </div>
                     </Link>
                   );

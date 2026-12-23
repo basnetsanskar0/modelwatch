@@ -376,7 +376,7 @@ const SPECS: Record<string, DemoSpec> = {
         const trueLogit =
           scenario === "performance_degradation"
             ? -0.2 - 3.2 * (debt_to_income - 0.35) + rng.normal(0, 1.1)
-            : modelLogit + rng.normal(0, 0.2);
+            : modelLogit * 1.9 + rng.normal(0, 0.12);
         const actual = rng.next() < sigmoid(trueLogit) ? 1 : 0;
 
         const feats: Record<string, any> = {
